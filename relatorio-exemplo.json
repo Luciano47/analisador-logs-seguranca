@@ -1,0 +1,106 @@
+{
+  "resumo": {
+    "total_requisicoes": 51,
+    "ips_unicos": 5,
+    "por_status": {
+      "200": 24,
+      "401": 14,
+      "403": 1,
+      "404": 12
+    },
+    "top_ips": [
+      [
+        "45.155.204.7",
+        16
+      ],
+      [
+        "189.40.10.5",
+        13
+      ],
+      [
+        "193.32.162.9",
+        13
+      ],
+      [
+        "177.92.33.8",
+        8
+      ],
+      [
+        "91.240.118.3",
+        1
+      ]
+    ],
+    "requisicoes_por_hora": {
+      "3": 16,
+      "4": 13,
+      "5": 1,
+      "9": 12,
+      "10": 9
+    }
+  },
+  "achados": [
+    {
+      "tipo": "Força bruta (login)",
+      "ip": "45.155.204.7",
+      "detalhe": "14 tentativas de login recusadas (401/403)",
+      "exemplos": []
+    },
+    {
+      "tipo": "SQL Injection",
+      "ip": "45.155.204.7",
+      "detalhe": "padrão de ataque na URL",
+      "exemplos": [
+        "GET /produto?id=1%20UNION%20SELECT%20senha%20FROM%20usuarios-- -> 200",
+        "GET /produto?id=1'%20OR%201=1-- -> 200"
+      ]
+    },
+    {
+      "tipo": "XSS",
+      "ip": "91.240.118.3",
+      "detalhe": "padrão de ataque na URL",
+      "exemplos": [
+        "GET /busca?q=<script>alert(1)</script> -> 200"
+      ]
+    },
+    {
+      "tipo": "Path Traversal",
+      "ip": "193.32.162.9",
+      "detalhe": "padrão de ataque na URL",
+      "exemplos": [
+        "GET /arquivo?nome=../../etc/passwd -> 403"
+      ]
+    },
+    {
+      "tipo": "Arquivo sensível",
+      "ip": "193.32.162.9",
+      "detalhe": "padrão de ataque na URL",
+      "exemplos": [
+        "GET /.env -> 404",
+        "GET /.git/config -> 404",
+        "GET /config.php.bak -> 404"
+      ]
+    },
+    {
+      "tipo": "Scanner conhecido",
+      "ip": "45.155.204.7",
+      "detalhe": "User-Agent identifica a ferramenta 'sqlmap'",
+      "exemplos": [
+        "sqlmap/1.8"
+      ]
+    },
+    {
+      "tipo": "Scanner conhecido",
+      "ip": "193.32.162.9",
+      "detalhe": "User-Agent identifica a ferramenta 'nikto'",
+      "exemplos": [
+        "Nikto/2.5"
+      ]
+    },
+    {
+      "tipo": "Varredura (404)",
+      "ip": "193.32.162.9",
+      "detalhe": "12 respostas 404 — provável busca por páginas/arquivos",
+      "exemplos": []
+    }
+  ]
+}
