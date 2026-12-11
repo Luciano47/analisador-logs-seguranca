@@ -2,7 +2,7 @@
 
 Trilha **segurança de dados + ciência de dados**: ler dados de acesso
 (logs de servidor) e transformar em inteligência de segurança —
-quem atacou, como, e quando. O projeto evolui em 5 passos:
+quem atacou, como, e quando. O projeto evolui em 6 passos:
 
 | Passo | Arquivo | O que faz |
 |---|---|---|
@@ -11,6 +11,7 @@ quem atacou, como, e quando. O projeto evolui em 5 passos:
 | 3 | `deteccao_anomalias.py` | Machine learning: Isolation Forest do zero |
 | 4 | `series_temporais.py` | Séries temporais: picos de ataque ao longo do tempo |
 | 5 | `alertas_automaticos.py` | Alertas automáticos: severidade, agrupamento e cooldown |
+| 6 | `classificacao_supervisionada.py` | Classificação supervisionada: normal x ataque |
 
 ## Passo 1 — Detecção por regras
 
@@ -102,9 +103,31 @@ dois IPs atacantes + 1 alto de XSS), em vez de dezenas de eventos
 soltos. No tráfego limpo: **0 alertas**. Código de saída `1` quando
 há alerta — agende no cron e use como gatilho de envio.
 
-## Próximos passos da trilha
+## Passo 6 — Classificação supervisionada (normal x ataque)
 
-1. **scikit-learn** — comparar o Isolation Forest do zero com o da biblioteca
-2. **Classificação supervisionada** — treinar com logs rotulados
-   (normal x ataque) e medir precisão/revocação
-3. **Dashboard** — painel web com os alertas e gráficos da trilha
+O fechamento da trilha. Nos passos 1 a 5, ninguém ensinou o sistema
+o que é ataque: regras, estatística e anomalia. Aqui o modelo
+**aprende com exemplos rotulados** — IPs que já sabemos serem
+visitantes normais ou atacantes — e classifica IPs novos.
+**Regressão logística implementada do zero** com numpy.
+
+```bash
+pip install pandas numpy
+python3 classificacao_supervisionada.py                  # treina e avalia
+python3 classificacao_supervisionada.py exemplo-acesso.log
+```
+
+Treino com 460 IPs rotulados (400 normais, 60 atacantes), 75% para
+treinar e 25% de teste nunca visto: **acurácia, precisão e revocação
+de 100%** no teste (16 ataques pegos, 0 falsos alarmes). No log de
+exemplo, os dois IPs atacantes foram classificados como ATAQUE
+(89% e 81% de probabilidade) e os visitantes como normal. O modelo
+também mostra o que aprendeu: taxa de erro e falhas de login são as
+características que mais pesam.
+
+## Trilha completa 🎓
+
+Regras → pandas → anomalia (ML) → séries temporais → alertas →
+classificação supervisionada. Próximos horizontes possíveis:
+comparar com o **scikit-learn**, um **dashboard** web com alertas e
+gráficos, ou aplicar a trilha num log de verdade.
