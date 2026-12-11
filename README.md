@@ -125,6 +125,10 @@ exemplo, os dois IPs atacantes foram classificados como ATAQUE
 também mostra o que aprendeu: taxa de erro e falhas de login são as
 características que mais pesam.
 
+O programa de teste `testar_classificacao.py` verifica o passo 6
+com 12 checagens (desempenho, pesos aprendidos, IPs extremos, log de
+exemplo e estabilidade com outra semente): **12 de 12 passaram**.
+
 ## Trilha completa 🎓
 
 Regras → pandas → anomalia (ML) → séries temporais → alertas →
