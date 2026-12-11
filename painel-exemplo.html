@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Segurança</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: #94a3b8; margin: 0 0 24px; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .cartao { background: #1e293b; border-radius: 12px; padding: 16px; text-align: center; }
+  .cartao strong { display: block; font-size: 2rem; }
+  .cartao span { color: #94a3b8; font-size: .85rem; }
+  .cartao.alerta strong { color: #f87171; }
+  .cartao.ok strong { color: #4ade80; }
+  section { background: #1e293b; border-radius: 12px; padding: 16px 20px; margin-top: 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .barra-linha { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+  .barra-rotulo { width: 130px; text-align: right; font-size: .85rem; color: #cbd5e1;
+                   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barra-trilho { flex: 1; background: #334155; border-radius: 6px; height: 16px; }
+  .barra { display: block; height: 100%; background: #38bdf8; border-radius: 6px; }
+  .barra.erro { background: #f87171; }
+  .barra-valor { width: 48px; font-size: .85rem; }
+  .achados { margin: 0; padding-left: 18px; }
+  .achados li { margin: 10px 0; }
+  .achados code { display: block; background: #0f172a; border-radius: 6px;
+                   padding: 6px 10px; margin-top: 4px; font-size: .8rem;
+                   overflow-x: auto; white-space: nowrap; }
+  .ok-texto { color: #4ade80; }
+  .vazio { color: #94a3b8; }
+  footer { color: #64748b; font-size: .8rem; margin-top: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔐 Painel de Segurança</h1>
+  <p class="sub">Gerado em 11/12/2026 às 16:08 · 51 requisições analisadas
+  </p>
+
+  <div class="cartoes">
+    <div class="cartao"><strong>51</strong><span>requisições</span></div>
+    <div class="cartao"><strong>5</strong><span>IPs únicos</span></div>
+    <div class="cartao"><strong>27</strong><span>respostas de erro (4xx/5xx)</span></div>
+    <div class="cartao"><strong>3</strong><span>IPs suspeitos</span></div>
+    <div class="cartao alerta"><strong>8</strong><span>achados de segurança</span></div>
+  </div>
+
+  <section><h2>⚠️ Achados de segurança</h2><ul class="achados"><li><strong>Força bruta (login)</strong> — IP 45.155.204.7<br>14 tentativas de login recusadas (401/403)</li>
+<li><strong>SQL Injection</strong> — IP 45.155.204.7<br>padrão de ataque na URL<code>GET /produto?id=1%20UNION%20SELECT%20senha%20FROM%20usuarios-- -&gt; 200</code><code>GET /produto?id=1&#x27;%20OR%201=1-- -&gt; 200</code></li>
+<li><strong>XSS</strong> — IP 91.240.118.3<br>padrão de ataque na URL<code>GET /busca?q=&lt;script&gt;alert(1)&lt;/script&gt; -&gt; 200</code></li>
+<li><strong>Path Traversal</strong> — IP 193.32.162.9<br>padrão de ataque na URL<code>GET /arquivo?nome=../../etc/passwd -&gt; 403</code></li>
+<li><strong>Arquivo sensível</strong> — IP 193.32.162.9<br>padrão de ataque na URL<code>GET /.env -&gt; 404</code><code>GET /.git/config -&gt; 404</code><code>GET /config.php.bak -&gt; 404</code></li>
+<li><strong>Scanner conhecido</strong> — IP 45.155.204.7<br>User-Agent identifica a ferramenta &#x27;sqlmap&#x27;<code>sqlmap/1.8</code></li>
+<li><strong>Scanner conhecido</strong> — IP 193.32.162.9<br>User-Agent identifica a ferramenta &#x27;nikto&#x27;<code>Nikto/2.5</code></li>
+<li><strong>Varredura (404)</strong> — IP 193.32.162.9<br>12 respostas 404 — provável busca por páginas/arquivos</li></ul></section>
+  <section><h2>🕐 Requisições por hora</h2><div class="barra-linha"><span class="barra-rotulo">03h</span><span class="barra-trilho"><span class="barra " style="width:100%"></span></span><span class="barra-valor">16</span></div>
+<div class="barra-linha"><span class="barra-rotulo">04h</span><span class="barra-trilho"><span class="barra " style="width:81%"></span></span><span class="barra-valor">13</span></div>
+<div class="barra-linha"><span class="barra-rotulo">05h</span><span class="barra-trilho"><span class="barra " style="width:6%"></span></span><span class="barra-valor">1</span></div>
+<div class="barra-linha"><span class="barra-rotulo">09h</span><span class="barra-trilho"><span class="barra " style="width:75%"></span></span><span class="barra-valor">12</span></div>
+<div class="barra-linha"><span class="barra-rotulo">10h</span><span class="barra-trilho"><span class="barra " style="width:56%"></span></span><span class="barra-valor">9</span></div></section>
+  <section><h2>📡 Códigos HTTP</h2><div class="barra-linha"><span class="barra-rotulo">200</span><span class="barra-trilho"><span class="barra erro" style="width:100%"></span></span><span class="barra-valor">24</span></div>
+<div class="barra-linha"><span class="barra-rotulo">401</span><span class="barra-trilho"><span class="barra erro" style="width:58%"></span></span><span class="barra-valor">14</span></div>
+<div class="barra-linha"><span class="barra-rotulo">403</span><span class="barra-trilho"><span class="barra erro" style="width:4%"></span></span><span class="barra-valor">1</span></div>
+<div class="barra-linha"><span class="barra-rotulo">404</span><span class="barra-trilho"><span class="barra erro" style="width:50%"></span></span><span class="barra-valor">12</span></div></section>
+  <section><h2>🌐 IPs que mais acessaram</h2><div class="barra-linha"><span class="barra-rotulo">45.155.204.7</span><span class="barra-trilho"><span class="barra " style="width:100%"></span></span><span class="barra-valor">16</span></div>
+<div class="barra-linha"><span class="barra-rotulo">189.40.10.5</span><span class="barra-trilho"><span class="barra " style="width:81%"></span></span><span class="barra-valor">13</span></div>
+<div class="barra-linha"><span class="barra-rotulo">193.32.162.9</span><span class="barra-trilho"><span class="barra " style="width:81%"></span></span><span class="barra-valor">13</span></div>
+<div class="barra-linha"><span class="barra-rotulo">177.92.33.8</span><span class="barra-trilho"><span class="barra " style="width:50%"></span></span><span class="barra-valor">8</span></div>
+<div class="barra-linha"><span class="barra-rotulo">91.240.118.3</span><span class="barra-trilho"><span class="barra " style="width:6%"></span></span><span class="barra-valor">1</span></div></section>
+
+  <footer>Analisador de Logs de Segurança — passo 7 · segurança de dados + ciência de dados</footer>
+</main>
+</body>
+</html>

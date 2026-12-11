@@ -2,7 +2,7 @@
 
 Trilha **segurança de dados + ciência de dados**: ler dados de acesso
 (logs de servidor) e transformar em inteligência de segurança —
-quem atacou, como, e quando. O projeto evolui em 6 passos:
+quem atacou, como, e quando. O projeto evolui em 7 passos:
 
 | Passo | Arquivo | O que faz |
 |---|---|---|
@@ -12,6 +12,7 @@ quem atacou, como, e quando. O projeto evolui em 6 passos:
 | 4 | `series_temporais.py` | Séries temporais: picos de ataque ao longo do tempo |
 | 5 | `alertas_automaticos.py` | Alertas automáticos: severidade, agrupamento e cooldown |
 | 6 | `classificacao_supervisionada.py` | Classificação supervisionada: normal x ataque |
+| 7 | `painel_seguranca.py` | Painel visual em HTML (arquivo único, sem internet) |
 
 ## Passo 1 — Detecção por regras
 
@@ -129,12 +130,31 @@ O programa de teste `testar_classificacao.py` verifica o passo 6
 com 12 checagens (desempenho, pesos aprendidos, IPs extremos, log de
 exemplo e estabilidade com outra semente): **12 de 12 passaram**.
 
+## Passo 7 — Painel visual de segurança
+
+Um **painel em HTML de arquivo único**, sem internet e sem
+dependências: cartões (requisições, IPs únicos, erros, IPs
+suspeitos, achados), gráfico de requisições por hora, códigos
+HTTP, IPs que mais acessaram e a lista de ataques. Todo texto
+vindo do log é **escapado** — um atacante não injeta código no
+painel pelo caminho da URL (o painel não vira vítima de XSS).
+
+```bash
+python3 painel_seguranca.py exemplo-acesso.log   # gera painel.html
+python3 painel_seguranca.py acesso.log --saida painel.html
+```
+
+No log de exemplo o painel mostra os **8 achados**. O teste
+`testar_painel.py` verifica 10 itens, incluindo o script
+malicioso escapado e log limpo com 0 achados: **10 de 10 passaram**.
+Exemplo pronto: `painel-exemplo.html`.
+
 ## Trilha completa 🎓
 
 Regras → pandas → anomalia (ML) → séries temporais → alertas →
-classificação supervisionada. Próximos horizontes possíveis:
-comparar com o **scikit-learn**, um **dashboard** web com alertas e
-gráficos, ou aplicar a trilha num log de verdade.
+classificação supervisionada → painel visual. Próximos horizontes
+possíveis: comparar com o **scikit-learn** ou aplicar a trilha num
+log de verdade.
 
 **Prova de que tudo funciona:** `testar_trilha_completa.py` roda os
 6 passos de ponta a ponta e verifica o resultado de cada um —
