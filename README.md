@@ -135,3 +135,7 @@ Regras → pandas → anomalia (ML) → séries temporais → alertas →
 classificação supervisionada. Próximos horizontes possíveis:
 comparar com o **scikit-learn**, um **dashboard** web com alertas e
 gráficos, ou aplicar a trilha num log de verdade.
+
+**Prova de que tudo funciona:** `testar_trilha_completa.py` roda os
+6 passos de ponta a ponta e verifica o resultado de cada um —
+**15 de 15 verificações passaram: 🎓✅ TRILHA APROVADA**.
